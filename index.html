@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at center, #3b0012 0%, #140006 70%, #000 100%);
+}
+
+/* الكارت */
+.card{
+    width:350px;
+    padding:40px 30px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    text-align:center;
+    color:white;
+    box-shadow: 0 0 40px rgba(80, 5, 35, 0.3);
+}
+
+/* العنوان */
+.card h1{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:20px;
+    letter-spacing:2px;
+    opacity:0.8;
+    margin-bottom:30px;
+}
+
+/* input */
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background: rgba(255,255,255,0.1);
+    color:white;
+    outline:none;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* الزرار */
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(45deg, #d66c8f, #d2165b);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow: 0 0 20px rgba(105, 4, 44, 0.5);
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow: 0 0 40px rgba(255,0,120,0.8);
+}
+
+.message{
+    margin-top:20px;
+    font-size:18px;
+    color:#ff8ab5;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    
+   <h1>mohamed & sama</h1>
+   <p>قبل اي حاجه بحبك ي بت</p>
+    <p>طب اي يا مهندستي</p>
+
+    <input type="text" id="nameInput" placeholder="اكتب اسمك هنا">
+
+    <button onclick="showMessage()">دوسي يا استاذه</button>
+
+    <div class="message" id="message"></div>
+</div>
+
+<!-- <script>
+function showMessage(){
+    let name = document.getElementById("nameInput").value;
+
+    if(name.trim() === ""){
+        document.getElementById("message").innerText = "اكتبي اسمك الأول ";
+    }else{
+        document.getElementById("message").innerText = "طب بحبك يا " + name + " ❤️";
+    }
+}
+</script> -->
+<script>
+function showMessage(){
+    let name = document.getElementById("nameInput").value;
+    let messageDiv = document.getElementById("message");
+
+    if(name.trim() === ""){
+        messageDiv.innerText = "اكتبي اسمك الأول";
+        return;
+    }
+
+    // اظهار الرسالة
+    messageDiv.innerText = "طب بحبك يا " + name + " ❤️";
+
+    // استنى ثانيتين وبعدين روح لصفحة index
+    setTimeout(function(){
+        window.location.href = "home.html";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

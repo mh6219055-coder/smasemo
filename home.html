@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>love story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+body{
+    background:rgb(0, 0, 0);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* قلوب متحركة */
+.heart{
+    position:fixed;
+    color:#ff0066;
+    font-size:20px;
+    animation: float 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    from{ transform:translateY(100vh); opacity:0; }
+    to{ transform:translateY(-10vh); opacity:1; }
+}
+/*  */
+.title1{
+    color:#f0e0e3;
+ 
+}
+h3{
+       color:#ff4d8d;
+    font-size:20px;
+}
+
+/* العنوان */
+.header{
+    margin-top:60px;
+}
+
+ .header h1{
+    color:#ff4d8d;
+    font-size:28px;
+}
+
+.header p{
+    margin-top:10px;
+    color:#aaa;
+}
+
+/* العداد */
+.timer-title{
+    margin:40px 0 20px;
+    color:#ffd700;
+}
+
+.timer{
+    display:grid;
+    grid-template-columns:repeat(3, 120px);
+    gap:20px;
+    justify-content:center;
+}
+
+.box{
+    background:#111;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,0,100,0.2);
+}
+
+.box span{
+    display:block;
+    font-size:26px;
+    color:#ff0066;
+    margin-bottom:5px;
+}
+
+/* كارت الأغنية */
+.music-card{
+    margin:60px auto;
+    width:80%;
+    max-width:500px;
+    background:#111;
+    padding:25px;
+    border-radius:30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 0 30px rgba(255,0,120,0.3);
+}
+
+.play-btn{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:#ff0066;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(255,0,120,0.8);
+}
+
+/* الوعود */
+.promise{
+    width:80%;
+    max-width:500px;
+    margin:20px auto;
+    padding:20px;
+    background:#111;
+    border-radius:30px;
+    box-shadow:0 0 20px rgba(255,0,100,0.1);
+}
+
+/* الكارد */
+ .card1{
+    width:80%;
+    max-width:500px;
+    margin:20px auto;
+    padding:20px;
+    background:#111;
+    border-radius:30px;
+    box-shadow:0 0 20px rgba(255,0,100,0.1);
+}
+
+.card1 img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-top-left-radius: 30px;
+     border-top-right-radius: 30px;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>❤️ قصتنا</h1>
+    <p>كل لحظة معاكي عمر جديد</p>
+    <p>مش ناويه تقولي السر برضو</p>
+</div>
+
+<h3 class="timer-title">من بداية موقعت ف حبك يا استاذه</h3>
+
+<div class="timer">
+    <div class="box"><span id="years">0</span>سنة</div>
+    <div class="box"><span id="months">0</span>شهر</div>
+    <div class="box"><span id="days">0</span>يوم</div>
+    <div class="box"><span id="hours">0</span>ساعة</div>
+    <div class="box"><span id="minutes">0</span>دقيقة</div>
+    <div class="box"><span id="seconds">0</span>ثانية</div>
+</div>
+
+<div class="music-card">
+    <div>
+        <h3>قوليلي الاقي انا زيك فين</h3>
+        <small>🎵 الأغنية اللي بنحبها</small>
+    </div>
+    <button class="play-btn" onclick="toggleMusic()" id="btn">▶</button>
+</div>
+
+
+<audio id="audio" src="كلمه.mp3"></audio>
+
+<div class="promise">🧡 تستحقي ان يتقالك انتي العوض بعد كل تعب</div>
+<div class="promise">ميهمنيش اي حد ف الدنيا انتي تكفيني اميرتي وملكة قلبي وكل حياتي 💘</div>
+<div class="promise">ستبقين دائما اماني ومأمني واطمأناني وكل شيء جميل لي🤍</div>
+<div class="promise">دمتي لي شيئاجميلا لا ينتهي🧡</div>
+
+<div class="header">
+    <h1>❣ اعترافتنا</h1>
+</div>
+<div class="card1">
+    <img src="2.jpg" alt="love image">
+    <p class="title">لما وقعت  من سابع دور ف حبك😂</p>
+</div>
+
+<div class="card1">
+    <img src="1.jpg" alt="love image">
+    <p class="title">هنا بقا انتي اللي وقعتي 😉</p>
+</div>
+
+<div class="card1">
+    <img src="3.jpg" alt="love image">
+    <p class="title">كنت عارف اني هحبك اصلي مستحيل اسيب قمر زيك من ايدي😁🤍</p>
+</div>
+<div class="card1">
+    <img src="4.jpg" alt="love image">
+    <p class="title">فعلا ودي حقيقه حياتي من غيرك ملهاش معني</p>
+</div>
+<div class="card1">
+    <img src="5.jpg" alt="love image">
+    <p class="title">ونا حابب وجودك وبعد اذنك خليكي معايا ف سنيني الجايه كلها 💓🥺</p>
+</div>
+<div class="card1">
+    <img src="6.jpg" alt="love image">
+    <p class="title">طب والله بحبك يا بت يا سما🧡😗</p>
+</div>
+<br>
+<div class="card1">
+    <div class="header">
+    <h1>💌 رساله من القلب</h1>
+</div>
+    <br>
+    <p class="title1">انا حابب وجودك  وحابب كل حاجه معاكي بعد اذنك متبعديش عني ونا اوعدك والله
+        اني اعمل المستحيل عشانك  واوعدك اني هفضل جنبك طول العمر وهفضل دايما بحبك مهما الزمن 
+        فات ف كل دقيقه بتعدي حبي ليكي بيزيد اكتر  بحبك  حابب ايامي معاكي ووقتي معاكي حابب حياتي اللي بقت جميله بوجودك
+    
+  
+    انتي مش بس حبيبتي دا انتي كل حاجه ف حياتي بجد انتي هديه وعوض ربنا ليا  
+        بحبك يا سما اووي انا كل يوم بحبك زياده
+         عن اليوم اللي قبلو حبك ف قلبي عمري معرف ابطلو ابداا لاني بتتمناكي
+          من ربنا ف كل دقيقه عشان انا ملييش غيرك ف الدنيا 
+         من غيرك هبقي تايه  مش عارف اروح فين ولا اجي منين 
+        انتي طريقي  متسبنيش عشان من غيرك مش هينفع اعيش
+    </p>
+    
+</div>
+
+<!-- <div class="card1">
+  
+    <p class="title1">انتي مش بس حبيبتي دا انتي كل حاجه ف حياتي بجد انتي هديه وعوض ربنا ليا  
+        بحبك يا سما اووي انا كل يوم بحبك زياده
+         عن اليوم اللي قبلو حبك ف قلبي عمري معرف ابطلو ابداا لاني بتتمناكي
+          من ربنا ف كل دقيقه عشان انا ملييش غيرك ف الدنيا 
+         من غيرك هبقي تايه  مش عارف اروح فين ولا اجي منين 
+        انتي طريقي  متسبنيش عشان من غيرك مش هينفع اعيش
+
+    </p>
+</div> -->
+
+<div class="card1">
+    <div class="header">
+    <h3>حاجه بسيطه ليكي يا حبيبتي تكون ذكري بينا دائمه</h3>
+    </div>
+</div>
+
+<script>
+
+/* تاريخ بداية العلاقة - غيره للتاريخ اللي انت عايزه */
+const startDate = new Date("2026-2-2 00:00:00");
+
+function updateTimer(){
+    const now = new Date();
+    let diff = now - startDate;
+
+    let seconds = Math.floor(diff/1000);
+    let minutes = Math.floor(seconds/60);
+    let hours = Math.floor(minutes/60);
+    let days = Math.floor(hours/24);
+
+    let years = Math.floor(days/365);
+    let months = Math.floor((days%365)/30);
+
+    document.getElementById("years").innerText = years;
+    document.getElementById("months").innerText = months;
+    document.getElementById("days").innerText = days % 30;
+    document.getElementById("hours").innerText = hours % 24;
+    document.getElementById("minutes").innerText = minutes % 60;
+    document.getElementById("seconds").innerText = seconds % 60;
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+/* تشغيل الأغنية */
+let audio = document.getElementById("audio");
+let btn = document.getElementById("btn");
+
+function toggleMusic(){
+    if(audio.paused){
+        audio.play();
+        btn.innerText="⏸";
+    }else{
+        audio.pause();
+        btn.innerText="▶";
+    }
+}
+
+audio = document.getElementById("audio");
+
+window.addEventListener("click", function(){
+    audio.play();
+}, { once: true });
+
+/* إنشاء قلوب */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText="❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+<script>
+ audio = document.getElementById("audio");
+
+function startMusicOnce() {
+    audio.play().catch(() => {});
+    
+    // يشيل الحدث بعد أول لمسة
+    document.removeEventListener("click", startMusicOnce);
+    document.removeEventListener("touchstart", startMusicOnce);
+}
+
+// يشتغل أول كليك (كمبيوتر)
+// document.addEventListener("click", startMusicOnce);
+
+// يشتغل أول لمسة (موبايل)
+document.addEventListener("touchstart", startMusicOnce);
+</script>
+
+</body>
+</html>
